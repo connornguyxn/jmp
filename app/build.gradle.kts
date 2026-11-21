@@ -1,6 +1,7 @@
 plugins {
     java
     application
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
 repositories {
@@ -13,6 +14,11 @@ java {
     }
 }
 
+javafx {
+    version = "25";
+    modules("javafx.controls","javafx.fxml","javafx.media")
+}
+
 application {
-    mainClass.set("jmp.MainTest")
+    mainClass.set("jmp.Main")
 }
