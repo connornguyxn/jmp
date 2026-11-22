@@ -60,6 +60,7 @@ public class QueueManager {
         currentIndex = -1;
     }
 
+<<<<<<< HEAD
     public boolean removeSong(Song song) {
         if (song == null) {
             return false;
@@ -83,6 +84,9 @@ public class QueueManager {
     }
 
 
+=======
+    
+>>>>>>> 0d7675d048043831aaf3cd505fe6f5e063b1f753
     public boolean isEmpty() {
         return playQueue.isEmpty();
     }
