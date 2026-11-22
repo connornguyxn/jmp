@@ -42,7 +42,7 @@
             </HBox>
 
             <!-- Danh sách bài hát -->
-            <ListView fx:id="queueListView" style="-fx-background-color: #181818; -fx-control-inner-background: #181818; -fx-control-inner-background-alt: #181818;" styleClass="song-list" VBox.vgrow="ALWAYS" />
+            <ListView fx:id="queueListView" style="-fx-background-color: #181818; -fx-control-inner-background: #0D0202; -fx-control-inner-background-alt: #181818;" styleClass="song-list" VBox.vgrow="ALWAYS" />
         </VBox>
     </left>
 
@@ -100,7 +100,7 @@
                         <Button onAction="#handlePrevious" style="-fx-background-color: #2a2a2a; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 6;" text="⏮ Prev" />
                         <Button fx:id="playPauseButton" onAction="#handlePlayPause" prefHeight="38.0" prefWidth="110.0" style="-fx-background-color: #2AF527; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 20; -fx-cursor: hand;" text="▶ Play" />
                         <Button onAction="#handleNext" style="-fx-background-color: #2a2a2a; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 6;" text="⏭ Next" />
-                        <Button fx:id="repeatButton" onAction="#handleCycleRepeat" prefWidth="120.0" style="-fx-background-color: #2a2a2a; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 6;" text="🔁 Repeat: Off" />
+                        <Button fx:id="repeatButton" onAction="#handleCycleRepeat" prefHeight="26.0" prefWidth="114.0" style="-fx-background-color: #2a2a2a; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 6;" text="🔁 Repeat: Off" />
                     </HBox>
                 </center>
 
@@ -109,6 +109,7 @@
                     <HBox alignment="CENTER_RIGHT" prefWidth="240.0" spacing="10.0">
                         <Label prefHeight="26.0" prefWidth="19.0" style="-fx-text-fill: white; -fx-font-size: 16px;" text="🔊" />
                         <Slider fx:id="volumeSlider" max="100.0" prefHeight="14.0" prefWidth="114.0" styleClass="volume-slider" value="70.0" />
+                  <Button fx:id="fullscreenButton" mnemonicParsing="false" onAction="#onFullScreen" prefHeight="26.0" prefWidth="84.0" style="-fx-background-color: #2a2a2a;" text="⛶ Fullscreen" textAlignment="CENTER" textFill="#2af527" />
                     </HBox>
                 </right>
             </BorderPane>

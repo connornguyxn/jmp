@@ -12,6 +12,7 @@ import jmp.model.PlaybackSettings.RepeatMode;
 import jmp.model.Song;
 import jmp.service.AudioPlayerService;
 import jmp.service.QueueManager;
+import javafx.stage.Stage;
 
 import java.io.File;
 import java.util.List;
@@ -31,6 +32,7 @@ public class PlayerController {
     @FXML private Button playPauseButton;
     @FXML private ToggleButton shuffleToggleButton;
     @FXML private Button repeatButton;
+    @FXML private Button fullscreenButton;
 
     private final PlaybackSettings settings = new PlaybackSettings();
     private final QueueManager queueManager = new QueueManager(settings);
@@ -50,6 +52,13 @@ public class PlayerController {
         updateRepeatButtonUI();
     }
 
+    @FXML
+    private void onFullScreen() {
+        Stage stage = (Stage) fullscreenButton.getScene().getWindow();
+        stage.setFullScreenExitHint("");
+        stage.setFullScreen(!stage.isFullScreen());
+    }
+
     private void setupAudioCallbacks() {
         audioPlayer.setOnDurationReady(duration -> Platform.runLater(() -> {
             seekBar.setMax(duration.toSeconds());
@@ -63,7 +72,7 @@ public class PlayerController {
             currentTimeLabel.setText(formatTime(currentTime));
         }));
 
-        audioPlayer.setOnEndOfMedia(() -> Platform.runLater(this::handleNext));
+        audioPlayer.setOnEndOfMedia(() -> Platform.runLater(this::handleAutoNext));
     }
 
     private void setupSliders() {
@@ -81,9 +90,9 @@ public class PlayerController {
     private void setupListView() {
         queueListView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
-                Song selected = queueListView.getSelectionModel().getSelectedItem();
-                if (selected != null) {
-                    playSong(selected);
+                int selectedIndex = queueListView.getSelectionModel().getSelectedIndex();
+                if (selectedIndex >= 0) {
+                    queueManager.selectSong(selectedIndex).ifPresent(this::playSong);
                 }
             }
         });
@@ -201,8 +210,8 @@ public class PlayerController {
         }
     }
 
-    @FXML
-    private void handleNext() {
+    // Tự động chuyển bài khi hát hết (giữ đúng logic REPEAT_ONE / REPEAT_ALL)
+    private void handleAutoNext() {
         Optional<Song> nextSong = queueManager.getNextSong();
         if (nextSong.isPresent()) {
             playSong(nextSong.get());
@@ -213,10 +222,25 @@ public class PlayerController {
         }
     }
 
+    // Người dùng chủ động bấm nút Next
+    @FXML
+    private void handleNext() {
+        Optional<Song> nextSong = queueManager.nextManual();
+        if (nextSong.isPresent()) {
+            playSong(nextSong.get());
+        } else {
+            audioPlayer.pause();
+            playPauseButton.setText("▶ Play");
+            audioSubtitleLabel.setText("Đã phát hết danh sách");
+        }
+    }
+
+    // Người dùng chủ động bấm nút Prev
     @FXML
     private void handlePrevious() {
-        queueManager.getPreviousSong().ifPresent(this::playSong);
+        queueManager.previousManual().ifPresent(this::playSong);
     }
+
 
     @FXML
     private void handleToggleShuffle() {

@@ -82,7 +82,7 @@ public class QueueManager {
         return true;
     }
 
-    
+
     public boolean isEmpty() {
         return playQueue.isEmpty();
     }
@@ -178,6 +178,44 @@ public class QueueManager {
         }
 
         // Không lặp -> giữ ở bài đầu
+        currentIndex = 0;
+        return Optional.of(playQueue.get(0));
+    }
+
+    // 1. Dùng khi người dùng click chọn bài trực tiếp trên ListView
+    public Optional<Song> selectSong(int index) {
+        if (index >= 0 && index < playQueue.size()) {
+            this.currentIndex = index;
+            return Optional.of(playQueue.get(currentIndex));
+        }
+        return Optional.empty();
+    }
+
+    // 2. Dùng cho nút bấm Next trên UI (bỏ qua REPEAT_ONE để không bị kẹt)
+    public Optional<Song> nextManual() {
+        if (playQueue.isEmpty()) return Optional.empty();
+        if (currentIndex + 1 < playQueue.size()) {
+            currentIndex++;
+            return Optional.of(playQueue.get(currentIndex));
+        }
+        if (settings.getRepeatMode() == PlaybackSettings.RepeatMode.REPEAT_ALL) {
+            currentIndex = 0;
+            return Optional.of(playQueue.get(currentIndex));
+        }
+        return Optional.empty();
+    }
+
+    // 3. Dùng cho nút bấm Prev trên UI (bỏ qua REPEAT_ONE)
+    public Optional<Song> previousManual() {
+        if (playQueue.isEmpty()) return Optional.empty();
+        if (currentIndex - 1 >= 0) {
+            currentIndex--;
+            return Optional.of(playQueue.get(currentIndex));
+        }
+        if (settings.getRepeatMode() == PlaybackSettings.RepeatMode.REPEAT_ALL) {
+            currentIndex = playQueue.size() - 1;
+            return Optional.of(playQueue.get(currentIndex));
+        }
         currentIndex = 0;
         return Optional.of(playQueue.get(0));
     }
