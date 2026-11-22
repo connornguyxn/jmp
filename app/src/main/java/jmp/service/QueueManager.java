@@ -54,6 +54,28 @@ public class QueueManager {
         }
     }
     
+    public void removeSong(Song song) {
+        if (song == null) return;
+        int indexInPlayQueue = playQueue.indexOf(song);
+        if (indexInPlayQueue != -1) {
+            playQueue.remove(indexInPlayQueue);
+            originalQueue.remove(song);
+            // nếu bài bị xóa là bài hiện tại, cần cập nhật currentIndex
+            if (indexInPlayQueue == currentIndex) {
+                // Nếu còn bài khác trong queue, giữ currentIndex ở vị trí hiện tại
+                // nếu không còn bài nào, đặt currentIndex về -1
+                if (!playQueue.isEmpty()) {
+                    currentIndex = Math.min(currentIndex, playQueue.size() - 1);
+                } else {
+                    currentIndex = -1;
+                }
+            } else if (indexInPlayQueue < currentIndex) {
+                // nếu bài bị xóa nằm trước bài hiện tại, giảm currentIndex đi 1
+                currentIndex--;
+            }
+        }
+    }
+    
     public void clear() {
         originalQueue.clear();
         playQueue.clear();
