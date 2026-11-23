@@ -82,33 +82,6 @@ public class QueueManager {
         currentIndex = -1;
     }
 
-<<<<<<< HEAD
-    public boolean removeSong(Song song) {
-        if (song == null) {
-            return false;
-        }
-        int removeIndex = this.playQueue.indexOf(song);
-        if (removeIndex == -1) {
-            return false;
-        }
-
-        this.originalQueue.remove(song);
-        this.playQueue.remove(removeIndex);
-
-        if (this.playQueue.isEmpty()) {
-            this.currentIndex = -1;
-        } else if (removeIndex < this.currentIndex) {
-            this.currentIndex--;
-        } else if (removeIndex == this.currentIndex && this.currentIndex >= this.playQueue.size()) {
-            this.currentIndex = 0;
-        }
-        return true;
-    }
-
-
-=======
-    
->>>>>>> 0d7675d048043831aaf3cd505fe6f5e063b1f753
     public boolean isEmpty() {
         return playQueue.isEmpty();
     }
