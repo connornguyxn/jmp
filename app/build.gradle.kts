@@ -19,6 +19,11 @@ javafx {
     modules("javafx.controls","javafx.fxml","javafx.media")
 }
 
+dependencies {
+    implementation("uk.co.caprica:vlcj:4.8.3")
+    implementation("net.jthink:jaudiotagger:3.0.1")
+}
+
 application {
     mainClass.set("jmp.Main")
 }
